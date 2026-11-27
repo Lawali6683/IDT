@@ -93,7 +93,7 @@ $('#ptnGrid').innerHTML=partners.map(function(p){
 return '<div class="pn rv"><i class="fas '+p[0]+'"></i><h3>'+p[1]+'</h3><p>'+p[2]+'</p></div>';
 }).join('');
 
-var certs=[['https://i.imgur.com/g2Z01Bv.jpeg','Peacekeeper recognition'],['https://i.imgur.com/2yrcobs.jpeg','Certificate of thanks and appreciation'],['https://i.imgur.com/ELNt5Vo.jpeg','Honorary doctorate']];
+var certs=[['https://i.imgur.com/jqRv4Nt.jpeg','Peacekeeper recognition'],['https://i.imgur.com/4tvTn9p.jpeg','Certificate of thanks and appreciation'],['https://i.imgur.com/6kAMdYt.jpeg','Honorary doctorate']];
 $('#certGrid').innerHTML=certs.map(function(c){
 return '<div class="cert rv"><img src="'+c[0]+'" alt="'+c[1]+'" loading="lazy" decoding="async"><span>'+c[1]+'</span></div>';
 }).join('');
