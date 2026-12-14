@@ -304,3 +304,4 @@ $('shaida').onchange = function () {
   });
 };
 open_state();
+if (!$('daga').value) fill();
