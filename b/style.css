@@ -1,0 +1,38 @@
+:root{--bg:#f3f6f4;--card:#fff;--ink:#13261f;--green:#0b5d3b;--gold:#c48a12;--red:#a3291f;--line:#cbd8d1}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a15;--card:#16261f;--ink:#e6efe9;--green:#2f9b6b;--line:#2d453a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,sans-serif}
+header{display:flex;gap:14px;align-items:center;padding:18px;background:#0b3d29;color:#fff;border-bottom:5px solid var(--gold)}
+header img{width:56px;height:56px;object-fit:contain}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;margin:0 0 8px;line-height:1.25}
+header p{margin:0}
+main{max-width:820px;margin:auto;padding:16px}
+section,article{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:16px}
+label{display:block;margin-bottom:10px}
+input,textarea{display:block;width:100%;padding:10px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{padding:11px 18px;font:inherit;border:2px solid var(--green);border-radius:4px;background:var(--green);color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--ink)}
+button.hatsari{background:var(--red);border-color:var(--red)}
+button:disabled{opacity:.5}
+progress{width:100%;accent-color:var(--gold)}
+.sakamako{font-weight:700}
+.murfi{display:flex;gap:14px;align-items:center}
+.murfi img{width:96px;height:96px;object-fit:cover;border-radius:4px}
+.sashe{border-top:3px double var(--line);padding-top:14px;margin-top:14px}
+.rubutu{white-space:pre-wrap;overflow-wrap:anywhere}
+a{color:var(--green);overflow-wrap:anywhere}
+.gargadi{border-left:4px solid var(--gold);padding-left:10px}
+@media print{.np,header{display:none}body{background:#fff;color:#000}article{border:0;background:#fff}}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{padding-bottom:76px}
+section,article{border-radius:16px}
+select{display:block;width:100%;padding:12px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+input,textarea,button{border-radius:8px}
+progress{height:10px;appearance:none;border:0;background:var(--line);border-radius:9px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--gold)}
+.kati{border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:12px;margin-top:12px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0b3d29;padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;text-align:center;padding:16px 4px;color:#fff;text-decoration:none;font-size:14px}
+@media print{nav{display:none}}
