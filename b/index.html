@@ -16,6 +16,7 @@ document.head.append(css);
 </head>
 <body>
 <header><img src="https://i.imgur.com/IQGy4B6.png" alt="IDT"><div><h1>IDT Bincike</h1><p>Gaskiya, hujja da adalci</p></div></header>
+<div id="loda" role="status" hidden><i></i><span></span></div>
 <main>
 <section class="np" id="s-bincike">
 <h2>Zabi jiha</h2>
@@ -26,6 +27,8 @@ document.head.append(css);
 <label>Sunan gwamna<input id="gwamna" placeholder="Rubuta cikakken suna"></label>
 <label>Hoton gwamna (don murfin rahoto)<input id="hoto" type="file" accept="image/*"></label>
 <label>Adireshin shafi ko PDF da za a karanta<textarea id="links" rows="2"></textarea></label>
+<label>Ko loda PDF daga naura (har 10MB)<input id="takarda" type="file" accept="application/pdf"></label>
+<button id="karanta" class="alt">Karanta PDF ko link</button>
 <div class="row"><button id="fara">Fara bincike</button><button id="ci" class="alt">Ci gaba</button><button id="tsaya" class="alt">Tsaya</button></div>
 <p id="matsayi" role="status"></p>
 <progress id="bar" max="8" value="0"></progress>
