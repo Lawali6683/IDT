@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IDT Bincike</title>
+<link rel="icon" href="https://i.imgur.com/IQGy4B6.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><img src="https://i.imgur.com/IQGy4B6.png" alt="IDT"><div><h1>IDT Bincike</h1><p>Gaskiya, hujja da adalci</p></div></header>
+<main>
+<section class="np" id="s-bincike">
+<h2>Zabi jiha</h2>
+<label>Jiha<select id="jiha"></select></label>
+<button id="cika" class="alt">Cika bayanai da kansu</button>
+<div id="tushe"></div>
+<label>Daga ranar<input id="daga" type="date" value="2023-05-29"></label>
+<label>Sunan gwamna<input id="gwamna" placeholder="Rubuta cikakken suna"></label>
+<label>Hoton gwamna (don murfin rahoto)<input id="hoto" type="file" accept="image/*"></label>
+<label>Adireshin shafi ko PDF da za a karanta<textarea id="links" rows="2"></textarea></label>
+<div class="row"><button id="fara">Fara bincike</button><button id="ci" class="alt">Ci gaba</button><button id="tsaya" class="alt">Tsaya</button></div>
+<p id="matsayi" role="status"></p>
+<progress id="bar" max="8" value="0"></progress>
+</section>
+<section class="np" id="s-kudi">
+<h2>Kudade da masu amfana</h2>
+<button id="nemo">Nemo kudade da tallafi</button>
+<div id="kudade"></div>
+</section>
+<section class="np">
+<h2>Duba hoton shaida</h2>
+<p>Takarda, allon aiki, tambari ko wurin aiki. Ba ya gane mutum ta fuska.</p>
+<label>Hoto<input id="shaida" type="file" accept="image/*"></label>
+<p id="hukunci" class="rubutu"></p>
+</section>
+<section class="np" id="s-rabo">
+<h2>Lissafin rabo</h2>
+<label>Kudin (Naira)<input id="kudi" type="number" min="0"></label>
+<label>Yawan mutane<input id="mutane" type="number" min="1"></label>
+<label>Kaso da za a raba (%)<input id="kaso" type="number" min="0" max="100" value="100"></label>
+<p id="rabo" class="sakamako"></p>
+</section>
+<article id="rahoto">
+<div class="murfi"><img id="fuska" alt="" hidden><div><h2 id="take">Rahoton bincike</h2><p id="kwanan"></p></div></div>
+<div id="sassa"></div>
+<p class="gargadi">AI ne ya tattara wannan rahoto. Zargi ba hukunci ba ne. A tabbatar da kowace hujja daga asalinta, kuma a ba wanda ake magana a kansa damar amsawa kafin wallafawa.</p>
+</article>
+<div class="row np"><button id="pdf">Sauke PDF</button><button id="kwafi" class="alt">Kwafa</button><button id="goge" class="hatsari">Goge bincike</button></div>
+</main>
+<nav class="np"><a href="#s-bincike">Bincike</a><a href="#s-kudi">Kudade</a><a href="#s-rabo">Raba wa kowa</a><a href="#rahoto">Rahoto</a></nav>
+<script src="index.js"></script>
+</body>
+</html>
