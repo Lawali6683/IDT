@@ -53,3 +53,4 @@ nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding
 nav a{border-radius:99px;padding:12px 4px;font-weight:700}
 nav a:active{background:var(--gold)}
 @media print{body{background:#fff}article{box-shadow:none}}
+
