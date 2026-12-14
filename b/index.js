@@ -58,6 +58,11 @@ function send(options) {
   });
 }
 
+function loading(text) {
+  $('loda').hidden = !text;
+  $('loda').lastElementChild.textContent = text || '';
+}
+
 async function ask(extra) {
   const res = await send({
     method: 'POST',
@@ -102,10 +107,13 @@ function cards() {
 
 async function busy(btn, msg, job) {
   btn.disabled = true;
+  if (btn.nextElementSibling && btn.nextElementSibling.className === 'gargadi') btn.nextElementSibling.remove();
+  loading(msg);
   $('matsayi').textContent = msg;
   try { await job(); $('matsayi').textContent = 'An gama'; }
   catch (e) { $('matsayi').textContent = e.message; alertBox(btn, e.message); }
   btn.disabled = false;
+  loading('');
 }
 
 function alertBox(node, text) {
@@ -142,10 +150,10 @@ function render() {
   const box = $('sassa');
   box.textContent = '';
   let done = 0;
-  SASSA.forEach(function (s) {
+  SASSA.concat([['takarda', 'Bayanan takardu da link']]).forEach(function (s) {
     const p = state.parts[s[0]];
     if (!p) return;
-    done++;
+    if (s[0] !== 'takarda') done++;
     const d = el('div', '', 'sashe');
     d.append(el('h3', s[1]), el('div', p.text, 'rubutu'));
     const ol = el('ol');
@@ -179,6 +187,7 @@ async function run() {
     for (const s of SASSA) {
       if (state.parts[s[0]]) continue;
       $('matsayi').textContent = 'Ana binciken: ' + s[1];
+      loading('Ana binciken: ' + s[1]);
       const res = await send({
         method: 'POST',
         headers: { 'Content-Type': 'text/plain' },
@@ -196,6 +205,7 @@ async function run() {
     $('matsayi').textContent = (e.name === 'AbortError' ? 'An tsayar' : e.message) + '. Danna Ci gaba.';
   }
   ctrl = null;
+  loading('');
   $('fara').disabled = $('ci').disabled = false;
 }
 
@@ -269,6 +279,7 @@ function open_state() {
   KEY = 'idt_' + $('jiha').value;
   try { localStorage.setItem('idt_jiha', $('jiha').value); } catch (e) {}
   load();
+  if (!$('daga').value && $('jiha').value === 'Zamfara') $('daga').value = '2023-05-29';
   $('tushe').textContent = '';
   $('hukunci').textContent = '';
   cards();
@@ -278,7 +289,7 @@ function open_state() {
 $('jiha').onchange = function () {
   if (ctrl) ctrl.abort();
   open_state();
-  fill();
+  if (!$('gwamna').value) fill();
 };
 $('cika').onclick = fill;
 $('nemo').onclick = function () {
@@ -304,4 +315,24 @@ $('shaida').onchange = function () {
   });
 };
 open_state();
-if (!$('daga').value) fill();
+$('karanta').onclick = function () {
+  const btn = this;
+  const f = $('takarda').files[0];
+  const j = $('jiha').value;
+  busy(btn, 'Ana karanta takarda', async function () {
+    if (!f && !$('links').value.trim()) throw new Error('Saka link ko zabi PDF tukuna');
+    if (f && f.size > 10485760) throw new Error('PDF ya wuce 10MB');
+    const data = f ? await new Promise(function (ok, no) {
+      const r = new FileReader();
+      r.onload = function () { ok(r.result.split(',')[1]); };
+      r.onerror = function () { no(new Error('An kasa karanta fayil')); };
+      r.readAsDataURL(f);
+    }) : '';
+    const r = await ask({ aiki: 'karanta', fayil: data });
+    if (j !== $('jiha').value) return;
+    state.parts.takarda = { text: r.text, sources: r.sources };
+    save();
+    render();
+    $('rahoto').scrollIntoView();
+  });
+};
