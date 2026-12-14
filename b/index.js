@@ -51,8 +51,15 @@ function links(list) {
   return ol;
 }
 
+function send(options) {
+  return fetch(API, options).catch(function (e) {
+    if (e.name === 'AbortError') throw e;
+    throw new Error('An kasa isa ga API. Duba intanet, deploy, da adireshin shafin');
+  });
+}
+
 async function ask(extra) {
-  const res = await fetch(API, {
+  const res = await send({
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(Object.assign({ jiha: $('jiha').value, daga: $('daga').value, gwamna: $('gwamna').value, links: $('links').value }, extra))
@@ -172,7 +179,7 @@ async function run() {
     for (const s of SASSA) {
       if (state.parts[s[0]]) continue;
       $('matsayi').textContent = 'Ana binciken: ' + s[1];
-      const res = await fetch(API, {
+      const res = await send({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ jiha: $('jiha').value, daga: $('daga').value, gwamna: $('gwamna').value, links: $('links').value, sashe: s[1] }),
