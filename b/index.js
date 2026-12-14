@@ -61,7 +61,7 @@ function send(options) {
 async function ask(extra) {
   const res = await send({
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'text/plain' },
     body: JSON.stringify(Object.assign({ jiha: $('jiha').value, daga: $('daga').value, gwamna: $('gwamna').value, links: $('links').value }, extra))
   });
   const data = await res.json().catch(function () { return {}; });
@@ -181,7 +181,7 @@ async function run() {
       $('matsayi').textContent = 'Ana binciken: ' + s[1];
       const res = await send({
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify({ jiha: $('jiha').value, daga: $('daga').value, gwamna: $('gwamna').value, links: $('links').value, sashe: s[1] }),
         signal: ctrl.signal
       });
