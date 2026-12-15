@@ -60,3 +60,7 @@ nav a{flex:0 1 auto;color:var(--ink);font-size:13px;padding:6px 12px;border:1px 
 #loda[hidden]{display:none}
 #loda i{flex:none;width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#f0b429;animation:juya .8s linear infinite}
 @keyframes juya{to{transform:rotate(360deg)}}
+#kafofi{margin:12px 0}
+#kafofi a{padding:8px 14px;border:1px solid var(--line);border-radius:99px}
+.kati h3{font-size:1.05rem;margin:6px 0}
+.kati{background:var(--card)}
