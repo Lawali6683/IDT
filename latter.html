@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Letterhead Generator | IDT and IDT Academy</title>
+<meta name="theme-color" content="#0a2a66">
+<link rel="icon" href="https://i.imgur.com/mIVs31g.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--navy:#0a2a66;--a:#d4a83a;--bg:#f1f5fd;--ink:#0d1b3d;--muted:#5d6a8c;--line:#dbe3f5;--red:#dc3545;--green:#0f9f6e}
+body[data-brand="idt"]{--a:#0ea5d9}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:'Plus Jakarta Sans','Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh}
+button,input,select,textarea{font-family:inherit;font-size:14.5px}
+.top{background:#fff;border-bottom:4px solid var(--a);padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px rgba(10,42,102,.08)}
+.top .mark{width:42px;height:42px;border-radius:12px;background:var(--navy);color:var(--a);display:grid;place-items:center;font-size:18px}
+.top h1{font-family:'Sora',sans-serif;font-size:16px;color:var(--navy)}
+.top p{font-size:12px;color:var(--muted)}
+.wrap{max-width:780px;margin:0 auto;padding:16px 14px 90px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(10,42,102,.08);min-width:0}
+.card h2{font-family:'Sora',sans-serif;font-size:15.5px;color:var(--navy);margin-bottom:4px;display:flex;gap:9px;align-items:center}
+.card h2 i{color:var(--a)}
+.sub{color:var(--muted);font-size:12.5px;margin-bottom:12px}
+.brands{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.brand{border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 10px;cursor:pointer;display:grid;gap:6px;justify-items:center;font-weight:800;color:var(--navy);transition:.2s}
+.brand img{height:46px;max-width:100%;object-fit:contain}
+.brand .tile{width:58px;height:46px;border-radius:10px;background:var(--navy);display:grid;place-items:center;overflow:hidden}
+.brand .tile img{height:44px}
+.brand.on{border-color:var(--a);background:#fffdf5;box-shadow:0 0 0 4px rgba(212,168,58,.16)}
+body[data-brand="idt"] .brand.on{background:#f3fbff;box-shadow:0 0 0 4px rgba(14,165,217,.16)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:600px){.grid.two{grid-template-columns:1fr 1fr}}
+.field{display:grid;gap:5px;min-width:0}
+.field label{font-size:12.5px;font-weight:700;color:var(--navy)}
+.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.field textarea{resize:vertical;min-height:84px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px rgba(10,42,102,.1)}
+.hint{font-size:11.5px;color:var(--muted)}
+.asset{display:flex;gap:10px;align-items:center;border:1.5px dashed var(--line);border-radius:14px;padding:10px;flex-wrap:wrap}
+.asset .th{width:64px;height:54px;border-radius:10px;background:#f6f8fd;display:grid;place-items:center;overflow:hidden;flex:0 0 auto}
+.asset .th img{max-width:100%;max-height:100%}
+.asset .mid{flex:1;min-width:150px;display:grid;gap:6px}
+.asset .mid b{font-size:13px;color:var(--navy)}
+.asset input[type=text]{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;font-size:12.5px}
+.asset label.sw{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--navy)}
+.ib{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center}
+.ib:hover{background:var(--bg)}
+.btn{border:none;border-radius:14px;padding:14px 18px;font-weight:800;cursor:pointer;display:inline-flex;gap:9px;align-items:center;justify-content:center;transition:.2s}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.main{background:linear-gradient(135deg,var(--navy),#14449a);color:#fff;box-shadow:0 10px 24px rgba(10,42,102,.28);width:100%}
+.btn.gold{background:var(--a);color:var(--navy)}
+.btn.out{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1 1 140px}
+#loading{position:fixed;inset:0;z-index:9999;background:rgba(7,18,52,.9);display:none;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+#loading.on{display:flex}
+.spin{width:64px;height:64px;border-radius:50%;border:6px solid rgba(255,255,255,.2);border-top-color:var(--a);animation:sp 1s linear infinite;margin:0 auto 16px}
+@keyframes sp{to{transform:rotate(360deg)}}
+#loading b{display:block;font-family:'Sora',sans-serif;font-size:18px}
+#loading p{opacity:.8;font-size:13px;margin-top:6px}
+.toasts{position:fixed;top:72px;left:12px;right:12px;z-index:10000;display:grid;gap:8px;justify-items:end;pointer-events:none}
+.toast{pointer-events:auto;max-width:380px;width:100%;background:#fff;border-left:5px solid var(--navy);border-radius:12px;padding:11px 13px;box-shadow:0 10px 26px rgba(10,42,102,.2);font-size:13px}
+.toast.error{border-color:var(--red)}.toast.success{border-color:var(--green)}
+.toast b{display:block;color:var(--navy)}
+#pagesBox{display:grid;gap:16px;justify-items:center}
+.pw{position:relative;box-shadow:0 12px 34px rgba(10,42,102,.22);background:#fff;overflow:hidden}
+.pw .inner{transform-origin:top left;position:absolute;left:0;top:0}
+.hidden{display:none!important}
+#stage{position:fixed;left:-10000px;top:0;width:794px}
+.lh-page{position:absolute;left:0;top:0;width:794px;height:1123px;background:#fff;overflow:hidden;color:#1b2440;font-family:'Lora',Georgia,serif}
+.lh-page *{box-sizing:border-box;margin:0;padding:0}
+.lh-wm{position:absolute;left:0;right:0;top:360px;text-align:center}
+.lh-wm img{width:430px;opacity:.07}
+.lh-body{position:absolute;left:58px;right:58px;overflow:hidden;font-size:13.5px;line-height:1.65}
+.lh-p{margin:0 0 10px;white-space:pre-wrap;word-break:break-word}
+.lh-meta{display:flex;justify-content:space-between;gap:14px;font-size:12.5px;margin-bottom:14px;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+.lh-rc{margin-bottom:14px;line-height:1.5}
+.lh-sub{font-weight:700;text-decoration:underline;margin:0 0 12px;font-size:13.5px;text-transform:uppercase;letter-spacing:.3px}
+.lh-chead{font:600 11px 'Plus Jakarta Sans',Arial,sans-serif;color:#6b7690;border-bottom:1px solid #e3e9f8;padding-bottom:6px;margin-bottom:14px}
+.lh-cont{position:absolute;right:58px;font:italic 11.5px 'Lora',serif;color:#6b7690}
+.lh-pn{position:absolute;left:58px;font:600 10.5px 'Plus Jakarta Sans',Arial,sans-serif;color:#6b7690}
+.lh-close{margin-top:8px;break-inside:avoid}
+.lh-sg{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:6px}
+.lh-sgl{min-width:200px}
+.lh-sgl img{height:66px;display:block}
+.lh-ln{border-top:1.5px solid #1b2440;width:210px;margin:2px 0 4px}
+.lh-sgr{text-align:center}
+.lh-sgr .dt{font:700 11.5px 'Plus Jakarta Sans',Arial,sans-serif;margin-bottom:2px}
+.lh-sgr img{height:112px;display:block;margin:0 auto}
+.hd,.ft{position:absolute;left:0;right:0;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+.hd{top:0}.ft{bottom:0}
+.ac-hd{height:168px}
+.ac-hd .lg{position:absolute;left:38px;top:22px;height:100px}
+.ac-hd .vl{position:absolute;left:262px;top:28px;width:2px;height:94px;background:#d4a83a}
+.ac-hd ul{position:absolute;left:282px;top:24px;width:480px;list-style:none;font-size:12.5px;line-height:1.4;color:#0a2a66;font-weight:600}
+.ac-hd li{display:flex;gap:9px;align-items:flex-start;margin-bottom:6px}
+.ac-hd li svg,.id-ft svg{flex:0 0 auto}
+.ac-hd .b1{position:absolute;left:0;right:0;top:146px;height:7px;background:#0a2a66}
+.ac-hd .b2{position:absolute;left:0;right:0;top:155px;height:4px;background:#d4a83a}
+.ac-ft{height:94px}
+.ac-ft .gl{position:absolute;left:0;right:0;top:0;height:5px;background:#d4a83a}
+.ac-ft .nv{position:absolute;left:0;right:0;top:9px;bottom:0;background:#0a2a66;display:flex;align-items:center;gap:20px;padding:0 150px 0 36px;color:#fff;font-size:10.8px;line-height:1.35;font-weight:500}
+.ac-ft .nv div{display:flex;gap:7px;align-items:center;min-width:0}
+.ac-ft .s1{position:absolute;right:104px;top:0;bottom:0;width:18px;background:#d4a83a;transform:skewX(-30deg)}
+.ac-ft .s2{position:absolute;right:76px;top:9px;bottom:0;width:8px;background:#fff;opacity:.9;transform:skewX(-30deg)}
+.qr{position:absolute;right:22px;bottom:12px;width:66px;height:66px;background:#fff;border-radius:8px;padding:4px;border:1px solid #d6dff2}
+.qr img{width:100%;height:100%;display:block}
+.id-hd{height:176px}
+.id-hd .t1{position:absolute;right:0;top:0;width:0;height:0;border-top:70px solid #0a2a6b;border-left:100px solid transparent}
+.id-hd .t2{position:absolute;right:46px;top:0;width:0;height:0;border-top:54px solid #11b9e8;border-left:74px solid transparent}
+.id-hd .bg{position:absolute;left:38px;top:22px;width:104px;height:104px;border-radius:20px;background:#0a2a6b;display:grid;place-items:center;overflow:hidden}
+.id-hd .bg img{width:104px;display:block}
+.id-hd .vl{position:absolute;left:162px;top:34px;width:3px;height:82px;background:#0ea5d9}
+.id-hd .tt{position:absolute;left:180px;top:26px;width:520px;color:#0a2a6b}
+.id-hd .tt b{display:block;font:800 26px/1.14 'Sora','Plus Jakarta Sans',sans-serif}
+.id-hd .tt span{display:block;margin-top:10px;font:700 17px 'Plus Jakarta Sans',sans-serif;color:#0ea5d9}
+.id-hd .sv{position:absolute;left:36px;right:36px;top:136px;text-align:center;font-size:11.8px;font-weight:700;color:#0a2a6b}
+.id-hd .sv i{color:#0ea5d9;font-style:normal;margin:0 7px}
+.id-hd .rl,.id-ft .rl{position:absolute;left:38px;right:38px;height:3px;background:linear-gradient(90deg,#0ea5d9 0%,#0ea5d9 50%,#0a2a6b 50%,#0a2a6b 100%)}
+.id-hd .rl{top:160px}
+.id-ft{height:104px}
+.id-ft .rl{top:0}
+.id-ft .it{position:absolute;left:38px;right:122px;top:16px;display:flex;gap:16px;font-size:10.4px;line-height:1.4;color:#0a2a6b;font-weight:600}
+.id-ft .it div{display:flex;gap:7px;align-items:flex-start;min-width:0}
+.id-ft .ci{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#0ea5d9;display:grid;place-items:center}
+@media print{.top,.toasts{display:none}}
+</style>
+</head>
+<body data-brand="idt">
+
+<div id="loading"><div><div class="spin"></div><b id="ldTitle">Preparing your letterhead...</b><p id="ldText">Please wait a moment.</p></div></div>
+<div class="toasts" id="toasts"></div>
+<div id="stage"></div>
+
+<header class="top">
+  <div class="mark"><i class="fa-solid fa-file-signature"></i></div>
+  <div><h1>Letterhead Generator</h1><p>IDT and IDT Academy official letters</p></div>
+</header>
+
+<main class="wrap">
+  <div id="formView" class="wrap" style="padding:0;gap:14px">
+
+    <section class="card">
+      <h2><i class="fa-solid fa-building"></i> 1. Choose letterhead</h2>
+      <p class="sub">The design, contacts, QR code, signature and stamp follow your choice.</p>
+      <div class="brands">
+        <button type="button" class="brand on" data-brand="idt"><span class="tile"><img src="https://i.imgur.com/AmSTuz8.png" alt="" crossorigin="anonymous"></span>IDT</button>
+        <button type="button" class="brand" data-brand="academy"><img src="https://i.imgur.com/mIVs31g.png" alt="" crossorigin="anonymous">IDT Academy</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fa-solid fa-user"></i> 2. Who is the letter for?</h2>
+      <p class="sub">Add one name per line to make a separate personal letter for each person, all in one PDF.</p>
+      <div class="grid">
+        <div class="field"><label for="rcpt">Recipient name(s)</label><textarea id="rcpt" placeholder="Example: Mr. Musa Bello"></textarea></div>
+        <div class="grid two">
+          <div class="field"><label for="rTitle">Title or organisation (optional)</label><input id="rTitle" placeholder="Example: The Director, ABC Ltd"></div>
+          <div class="field"><label for="rAddr">Address (optional)</label><input id="rAddr" placeholder="Example: Kaduna, Nigeria"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fa-solid fa-pen-to-square"></i> 3. Write the letter</h2>
+      <p class="sub">Pick a ready template or paste your own text. Long text continues on page 2, 3 and more automatically.</p>
+      <div class="grid">
+        <div class="grid two">
+          <div class="field"><label for="tpl">Template</label><select id="tpl"></select></div>
+          <div class="field"><label for="subject">Subject</label><input id="subject" placeholder="Letter subject"></div>
+          <div class="field"><label for="ref">Reference number</label><input id="ref"></div>
+          <div class="field"><label>Date</label><input id="dateShow" readonly></div>
+        </div>
+        <div class="field"><label for="body">Letter text</label><textarea id="body" style="min-height:220px" placeholder="Type or paste your letter here..."></textarea><span class="hint" id="count">0 words</span><span class="hint">You can use {name} for the recipient, {org} for the organisation and {signer} for the signatory.</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fa-solid fa-stamp"></i> 4. Signature and stamp</h2>
+      <p class="sub">The official ones are used automatically. Upload your own or paste a link to replace them.</p>
+      <div class="grid">
+        <div class="grid two">
+          <div class="field"><label for="signer">Signatory name</label><input id="signer"></div>
+          <div class="field"><label for="signerTitle">Signatory title</label><input id="signerTitle"></div>
+        </div>
+        <div class="asset" data-kind="sign"><span class="th"><img alt=""></span><div class="mid"><b>Signature</b><input type="text" placeholder="Paste image link (https://...)"><label class="sw"><input type="checkbox" checked> Include on letter</label></div><button type="button" class="ib" data-up title="Upload image"><i class="fa-solid fa-upload"></i></button><button type="button" class="ib" data-reset title="Use official default"><i class="fa-solid fa-rotate-left"></i></button><input type="file" accept="image/*" class="hidden"></div>
+        <div class="asset" data-kind="stamp"><span class="th"><img alt=""></span><div class="mid"><b>Stamp</b><input type="text" placeholder="Paste image link (https://...)"><label class="sw"><input type="checkbox" checked> Include on letter</label></div><button type="button" class="ib" data-up title="Upload image"><i class="fa-solid fa-upload"></i></button><button type="button" class="ib" data-reset title="Use official default"><i class="fa-solid fa-rotate-left"></i></button><input type="file" accept="image/*" class="hidden"></div>
+      </div>
+    </section>
+
+    <button type="button" class="btn main" id="genBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate letterhead</button>
+  </div>
+
+  <div id="resultView" class="hidden">
+    <section class="card" style="margin-bottom:14px">
+      <h2><i class="fa-solid fa-circle-check" style="color:var(--green)"></i> Your letter is ready</h2>
+      <p class="sub" id="resInfo"></p>
+      <div class="row">
+        <button type="button" class="btn gold" id="dlBtn"><i class="fa-solid fa-download"></i> Download PDF</button>
+        <button type="button" class="btn out" id="viewBtn"><i class="fa-solid fa-eye"></i> View PDF</button>
+        <button type="button" class="btn out" id="shareBtn"><i class="fa-solid fa-share-nodes"></i> Share</button>
+      </div>
+      <button type="button" class="btn out" id="editBtn" style="margin-top:10px;width:100%"><i class="fa-solid fa-pen"></i> Edit letter</button>
+    </section>
+    <div id="pagesBox"></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var H2C = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+  var PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  var QRJS = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+
+  var BRANDS = {
+    idt: {
+      key: 'idt', name: 'Intelligent Digital Technology (IDT)', short: 'IDT', prefix: 'IDT',
+      about: 'designs and builds websites, mobile apps, school portals, business systems and AI tools',
+      site: 'https://idt.com.ng', web: 'www.idt.com.ng', email: 'intelligent3@gmail.com',
+      address: 'Shop 22, Block C, AA Master Plaza, Katin Daji, Tudun Wada, Gusau, Zamfara State, Nigeria',
+      phones: ['0706 646 3588', '0816 683 6059'],
+      logo: 'https://i.imgur.com/AmSTuz8.png', sign: 'https://i.imgur.com/cdkQRvJ.png', stamp: 'https://i.imgur.com/hzTMEwD.png',
+      signer: 'Comrade Haruna Lawali', title: 'Founder and CEO, IDT', top: 188, bottom: 136, foot: 104
+    },
+    academy: {
+      key: 'academy', name: 'IDT Academy', short: 'IDT Academy', prefix: 'IDTA',
+      about: 'is an online school that teaches digital skills from zero and issues professional certificates',
+      site: 'https://idtacademy.com.ng', web: 'www.idtacademy.com.ng', email: 'idtacademy3@gmail.com',
+      address: 'AA Master Complex, Block C, Office 22, Gusau, Zamfara State, Nigeria',
+      phones: ['07066463588', '091313264928', '08166836059'],
+      logo: 'https://i.imgur.com/mIVs31g.png', sign: 'https://i.imgur.com/bJsShzt.png', stamp: 'https://i.imgur.com/yo8yVEW.png',
+      signer: 'Ubaida Aliyu', title: 'Chief Executive Officer, IDT Academy', top: 184, bottom: 126, foot: 94
+    }
+  };
+
+  var TEMPLATES = [
+    { id: 'blank', label: 'Blank letter', subject: '', body: '' },
+    { id: 'induction', label: 'Induction and orientation', subject: 'Induction and Orientation Welcome',
+      body: 'I am pleased to welcome you to {org}. Following your acceptance, you are invited to our induction and orientation programme, where you will be introduced to our mission, values, working standards and the people you will work with.\n\nDuring the induction you will learn how we deliver quality, protect client data and support one another. Please bring a valid means of identification and be ready to ask any question you have.\n\nWe believe you will grow with us, and we look forward to working with you. Welcome to the family.' },
+    { id: 'partner', label: 'Partnership and collaboration', subject: 'Proposal for Partnership and Collaboration',
+      body: '{org} writes to propose a working partnership with you. We are based in Gusau, Zamfara State, and we believe that combining our strengths will create value for both parties and for the communities we serve.\n\nWe would like to discuss areas of cooperation, shared responsibilities and a clear timeline, all documented in a written agreement. We will be glad to meet at a time that suits you.\n\nPlease let us know your availability. We look forward to a long and successful collaboration.' },
+    { id: 'job', label: 'Employment offer', subject: 'Offer of Employment',
+      body: 'Following your application and interview, we are pleased to offer you a position at {org}. Your role, duties, working hours and remuneration will be as agreed and set out in your employment terms, which we will share with you.\n\nThis offer is subject to the acceptance of our rules and the submission of the required documents. Kindly confirm your acceptance in writing within seven (7) days of receiving this letter.\n\nWe are delighted to have you on our team and wish you success.' },
+    { id: 'invite', label: 'Invitation', subject: 'Invitation',
+      body: '{org} is pleased to invite you to our upcoming programme. The event will bring together partners, students and professionals to share ideas and opportunities in digital technology.\n\nVenue, date and time: [add details here].\n\nYour presence will be highly valued. Kindly confirm your attendance by replying to this letter or by contacting us on the numbers shown above.' },
+    { id: 'intro', label: 'Letter of introduction', subject: 'Letter of Introduction',
+      body: '{org} {about}. We are based in Gusau, Zamfara State, Nigeria, and we serve clients across the country and abroad.\n\nWe write to introduce ourselves and to explore how we can support you. We would be glad to arrange a meeting or a short presentation at your convenience.\n\nThank you for your time and consideration.' }
+  ];
+
+  var ICONS = {
+    mail: 'M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z',
+    phone: 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z',
+    pin: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { brand: 'idt', sign: { url: '', on: true, custom: false }, stamp: { url: '', on: true, custom: false }, refEdited: false, blob: null, name: 'letter.pdf', pages: [] };
+  var libsReady = null;
+
+  function esc(v) { var d = document.createElement('div'); d.textContent = String(v == null ? '' : v); return d.innerHTML; }
+
+  function toast(type, title, msg) {
+    var t = document.createElement('div');
+    t.className = 'toast ' + type;
+    t.innerHTML = '<b>' + esc(title) + '</b>' + esc(msg);
+    $('toasts').appendChild(t);
+    setTimeout(function () { t.remove(); }, 5500);
+  }
+
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      if (document.querySelector('script[src="' + src + '"]')) return res();
+      var s = document.createElement('script');
+      s.src = src; s.onload = res; s.onerror = function () { rej(new Error('Could not load ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function loadLibs() {
+    if (!libsReady) libsReady = Promise.all([loadScript(H2C), loadScript(PDFJS), loadScript(QRJS)]);
+    return libsReady;
+  }
+
+  function icon(name, color, size) {
+    var s = size || 14;
+    if (name === 'globe') return '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="' + color + '" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>';
+    return '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '"><path fill="' + color + '" d="' + ICONS[name] + '"/></svg>';
+  }
+
+  function today() { return new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+
+  function makeRef(B) {
+    var d = new Date();
+    var r = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return B.prefix + '/' + d.getFullYear() + '/' + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + r;
+  }
+
+  function assetUrl(kind) { return state[kind].url || BRANDS[state.brand][kind]; }
+
+  function paintAssets() {
+    document.querySelectorAll('.asset').forEach(function (row) {
+      var k = row.dataset.kind;
+      var img = row.querySelector('.th img');
+      img.style.display = '';
+      img.onerror = function () { img.style.display = 'none'; };
+      img.src = assetUrl(k);
+      row.querySelector('input[type=text]').value = state[k].custom ? state[k].url : '';
+    });
+  }
+
+  function applyBrand(key) {
+    var B = BRANDS[key];
+    state.brand = key;
+    document.body.dataset.brand = key;
+    document.querySelectorAll('.brand').forEach(function (b) { b.classList.toggle('on', b.dataset.brand === key); });
+    $('signer').value = B.signer;
+    $('signerTitle').value = B.title;
+    if (!state.refEdited) $('ref').value = makeRef(B);
+    paintAssets();
+  }
+
+  function fillTemplate(id) {
+    var t = TEMPLATES.filter(function (x) { return x.id === id; })[0];
+    if (!t) return;
+    $('subject').value = t.subject;
+    $('body').value = t.body;
+    countWords();
+  }
+
+  function countWords() {
+    var n = ($('body').value.trim().match(/\S+/g) || []).length;
+    $('count').textContent = n + (n === 1 ? ' word' : ' words');
+  }
+
+  function shrinkImage(file) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onerror = rej;
+      fr.onload = function () {
+        var im = new Image();
+        im.onerror = rej;
+        im.onload = function () {
+          var r = Math.min(1, 800 / Math.max(im.width, im.height));
+          var c = document.createElement('canvas');
+          c.width = Math.round(im.width * r); c.height = Math.round(im.height * r);
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          res(c.toDataURL('image/png'));
+        };
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  async function uploadToImgur(base64) {
+    var res = await fetch('https://api.imgur.com/3/image', {
+      method: 'POST',
+      headers: { Authorization: 'Client-ID 5acf7eff9c91660' },
+      body: new URLSearchParams({ image: base64, type: 'base64' })
+    });
+    var data = await res.json();
+    if (!data || !data.success || !data.data || !data.data.link) throw new Error('upload failed');
+    return String(data.data.link).replace('http://', 'https://');
+  }
+
+  function bindAssets() {
+    document.querySelectorAll('.asset').forEach(function (row) {
+      var k = row.dataset.kind;
+      var file = row.querySelector('input[type=file]');
+      var link = row.querySelector('input[type=text]');
+      row.querySelector('[data-up]').addEventListener('click', function () { file.click(); });
+      row.querySelector('[data-reset]').addEventListener('click', function () { state[k] = { url: '', on: state[k].on, custom: false }; paintAssets(); });
+      row.querySelector('.sw input').addEventListener('change', function (e) { state[k].on = e.target.checked; });
+      link.addEventListener('change', function () {
+        var v = link.value.trim();
+        if (!v) { state[k].url = ''; state[k].custom = false; return paintAssets(); }
+        if (!/^https:\/\//i.test(v)) { toast('error', 'Invalid link', 'The link must start with https://'); link.value = state[k].custom ? state[k].url : ''; return; }
+        state[k].url = v; state[k].custom = true; paintAssets();
+      });
+      file.addEventListener('change', async function () {
+        var f = file.files[0];
+        file.value = '';
+        if (!f) return;
+        if (!/^image\//.test(f.type)) return toast('error', 'Invalid file', 'Please choose an image.');
+        var btn = row.querySelector('[data-up]');
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+        var dataUrl = '';
+        try {
+          dataUrl = await shrinkImage(f);
+          var url = await uploadToImgur(dataUrl.split(',')[1]);
+          state[k].url = url; state[k].custom = true;
+          toast('success', 'Uploaded', 'Your image link is saved and will be used.');
+        } catch (e) {
+          if (dataUrl) { state[k].url = dataUrl; state[k].custom = true; toast('info', 'Upload failed', 'The image will be used for this letter only.'); }
+          else toast('error', 'Image error', 'Please try a different image.');
+        }
+        btn.innerHTML = '<i class="fa-solid fa-upload"></i>';
+        paintAssets();
+        if (state[k].url.indexOf('data:') === 0) row.querySelector('input[type=text]').value = '';
+      });
+    });
+  }
+
+  function qrUrl(text) {
+    var q = window.qrcode(0, 'M');
+    q.addData(text); q.make();
+    return q.createDataURL(6, 1);
+  }
+
+  function headerHtml(B) {
+    if (B.key === 'academy') {
+      var li = function (n, t) { return '<li>' + icon(n, '#0a2a66', 16) + '<span>' + esc(t) + '</span></li>'; };
+      return '<div class="hd ac-hd"><img class="lg" src="' + B.logo + '" crossorigin="anonymous"><i class="vl"></i><ul>' +
+        li('globe', B.web) + li('mail', B.email) + li('pin', B.address) + li('phone', B.phones.join('.  ')) + '</ul><i class="b1"></i><i class="b2"></i></div>';
+    }
+    return '<div class="hd id-hd"><i class="t1"></i><i class="t2"></i><div class="bg"><img src="' + B.logo + '" crossorigin="anonymous"></div><i class="vl"></i>' +
+      '<div class="tt"><b>INTELLIGENT DIGITAL<br>TECHNOLOGY (IDT)</b><span>Build. Secure. Scale.</span></div>' +
+      '<div class="sv">Software Solutions<i>&bull;</i>Mobile Apps<i>&bull;</i>Websites<i>&bull;</i>AI Tools<i>&bull;</i>School Portals<i>&bull;</i>Business Systems</div><i class="rl"></i></div>';
+  }
+
+  function footerHtml(B, qr) {
+    var box = '<div class="qr"><img src="' + qr + '"></div>';
+    if (B.key === 'academy') {
+      var it = function (n, t) { return '<div>' + icon(n, '#fff', 15) + '<span>' + esc(t) + '</span></div>'; };
+      return '<div class="ft ac-ft"><i class="gl"></i><div class="nv">' + it('globe', B.web) + it('mail', B.email) + it('pin', B.address) + '</div><i class="s1"></i><i class="s2"></i>' + box + '</div>';
+    }
+    var c = function (n, lines) { return '<div><span class="ci">' + icon(n, '#fff', 12) + '</span><span>' + lines.map(esc).join('<br>') + '</span></div>'; };
+    return '<div class="ft id-ft"><i class="rl"></i><div class="it">' + c('globe', [B.web, B.email]) + c('pin', [B.address]) + c('phone', B.phones) + '</div>' + box + '</div>';
+  }
+
+  function build(opts) {
+    var B = BRANDS[state.brand];
+    var stage = $('stage');
+    stage.innerHTML = '';
+    var pages = [];
+    var qr = qrUrl(B.site);
+    var multi = opts.recipients.length > 1;
+
+    opts.recipients.forEach(function (rc, idx) {
+      var ref = multi ? opts.ref + '-' + String(idx + 1).padStart(2, '0') : opts.ref;
+      var name = rc || 'Sir/Madam';
+      var start = pages.length;
+      var cur = null;
+
+      var newPage = function (first) {
+        var el = document.createElement('div');
+        el.className = 'lh-page';
+        el.innerHTML = headerHtml(B) + '<div class="lh-wm"><img src="' + B.logo + '" crossorigin="anonymous"></div><div class="lh-body" style="top:' + B.top + 'px;bottom:' + B.bottom + 'px"></div>' + footerHtml(B, qr) + '<div class="lh-pn" style="bottom:' + (B.foot + 6) + 'px"></div>';
+        stage.appendChild(el);
+        var p = { el: el, body: el.querySelector('.lh-body') };
+        pages.push(p);
+        if (!first) p.body.insertAdjacentHTML('beforeend', '<div class="lh-chead">' + esc(ref) + ' &middot; continued</div>');
+        return p;
+      };
+      var over = function () { return cur.body.scrollHeight > cur.body.clientHeight + 1; };
+      var turn = function () {
+        cur.el.insertAdjacentHTML('beforeend', '<div class="lh-cont" style="bottom:' + (B.foot + 6) + 'px">Continued on next page &rarr;</div>');
+        cur = newPage(false);
+      };
+      var put = function (html, cls) {
+        var d = document.createElement('div');
+        d.className = cls || '';
+        d.innerHTML = html;
+        cur.body.appendChild(d);
+        if (over() && cur.body.children.length > 1) { cur.body.removeChild(d); turn(); cur.body.appendChild(d); }
+      };
+      var text = function (t) {
+        var rest = t;
+        while (rest.length) {
+          var el = document.createElement('div');
+          el.className = 'lh-p';
+          el.textContent = rest;
+          cur.body.appendChild(el);
+          if (!over()) return;
+          var parts = rest.split(/(\s+)/);
+          var lo = 0, hi = parts.length;
+          while (lo < hi) {
+            var mid = (lo + hi + 1) >> 1;
+            el.textContent = parts.slice(0, mid).join('');
+            if (over()) hi = mid - 1; else lo = mid;
+          }
+          if (lo === 0) {
+            if (cur.body.children.length <= 2) { el.textContent = rest; return; }
+            cur.body.removeChild(el);
+            turn();
+            continue;
+          }
+          el.textContent = parts.slice(0, lo).join('').replace(/\s+$/, '');
+          rest = parts.slice(lo).join('').replace(/^\s+/, '');
+          turn();
+        }
+      };
+
+      cur = newPage(true);
+
+      put('<span>Ref: ' + esc(ref) + '</span><span>Date: ' + esc(opts.date) + '</span>', 'lh-meta');
+      var rb = [];
+      if (rc) rb.push('<b>' + esc(rc) + '</b>');
+      if (opts.rTitle) rb.push(esc(opts.rTitle));
+      if (opts.rAddr) rb.push(esc(opts.rAddr));
+      if (rb.length) put(rb.join('<br>'), 'lh-rc');
+      if (opts.subject) put(esc(opts.subject), 'lh-sub');
+      put('Dear ' + esc(name) + ',', 'lh-p');
+
+      var body = opts.body.replace(/\{name\}/g, name).replace(/\{org\}/g, B.name).replace(/\{about\}/g, B.about).replace(/\{signer\}/g, opts.signer);
+      body.split(/\n\s*\n/).forEach(function (para) { para = para.replace(/^\s+|\s+$/g, ''); if (para) text(para); });
+
+      var sg = state.sign.on ? '<img src="' + esc(assetUrl('sign')) + '" crossorigin="anonymous" onerror="this.remove()">' : '<div style="height:50px"></div>';
+      var st = state.stamp.on ? '<img src="' + esc(assetUrl('stamp')) + '" crossorigin="anonymous" onerror="this.remove()">' : '';
+      put('<div style="margin-bottom:6px">' + (rc ? 'Yours sincerely,' : 'Yours faithfully,') + '</div><div class="lh-sg"><div class="lh-sgl">' + sg + '<div class="lh-ln"></div><b>' + esc(opts.signer) + '</b><div style="font-size:12px">' + esc(opts.signerTitle) + '</div></div><div class="lh-sgr"><div class="dt">Date: ' + esc(opts.date) + '</div>' + st + '</div></div>', 'lh-close');
+
+      var n = pages.length - start;
+      for (var i = 0; i < n; i++) pages[start + i].el.querySelector('.lh-pn').textContent = (multi ? name + ' \u00B7 ' : '') + 'Page ' + (i + 1) + ' of ' + n;
+    });
+    return pages;
+  }
+
+  function waitImages(el) {
+    return Promise.all(Array.prototype.map.call(el.querySelectorAll('img'), function (img) {
+      return img.complete ? null : new Promise(function (r) { img.onload = r; img.onerror = r; });
+    }));
+  }
+
+  function setLoading(on, title, text) {
+    $('loading').classList.toggle('on', on);
+    if (title) $('ldTitle').textContent = title;
+    if (text) $('ldText').textContent = text;
+  }
+
+  function showPreview(pages) {
+    var box = $('pagesBox');
+    box.innerHTML = '';
+    var avail = Math.min(window.innerWidth - 28, 760);
+    var scale = Math.min(1, avail / 794);
+    pages.forEach(function (p) {
+      var w = document.createElement('div');
+      w.className = 'pw';
+      w.style.width = Math.round(794 * scale) + 'px';
+      w.style.height = Math.round(1123 * scale) + 'px';
+      var inner = document.createElement('div');
+      inner.className = 'inner';
+      inner.style.transform = 'scale(' + scale + ')';
+      var c = p.el.cloneNode(true);
+      c.style.position = 'relative';
+      inner.appendChild(c);
+      w.appendChild(inner);
+      box.appendChild(w);
+    });
+  }
+
+  async function makePdf(pages) {
+    var pdf = new window.jspdf.jsPDF('p', 'mm', 'a4');
+    for (var i = 0; i < pages.length; i++) {
+      setLoading(true, null, 'Creating PDF: page ' + (i + 1) + ' of ' + pages.length);
+      await waitImages(pages[i].el);
+      var canvas = await window.html2canvas(pages[i].el, { scale: 2, useCORS: true, backgroundColor: '#ffffff', width: 794, height: 1123 });
+      if (i > 0) pdf.addPage('a4', 'p');
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.93), 'JPEG', 0, 0, 210, 297);
+    }
+    return pdf.output('blob');
+  }
+
+  async function generate() {
+    var body = $('body').value.trim();
+    if (!body) return toast('error', 'No text', 'Please write or paste your letter text first.');
+    var recipients = $('rcpt').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!recipients.length) recipients = [''];
+    var opts = {
+      recipients: recipients, rTitle: $('rTitle').value.trim(), rAddr: $('rAddr').value.trim(),
+      subject: $('subject').value.trim(), body: body, ref: $('ref').value.trim() || makeRef(BRANDS[state.brand]),
+      date: today(), signer: $('signer').value.trim() || BRANDS[state.brand].signer, signerTitle: $('signerTitle').value.trim() || BRANDS[state.brand].title
+    };
+
+    $('genBtn').disabled = true;
+    setLoading(true, 'Designing your letterhead...', 'Loading fonts, logo, stamp and signature.');
+    try {
+      await loadLibs();
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      var pages = build(opts);
+      state.pages = pages;
+      setLoading(true, 'Arranging your text...', 'Adding signature, stamp and date.');
+      await Promise.all(pages.map(function (p) { return waitImages(p.el); }));
+      var pagesWithOverflow = pages.length;
+      setLoading(true, 'Creating your PDF...', 'This may take a few seconds.');
+      var blob = await makePdf(pages);
+      state.blob = blob;
+      state.name = 'IDT-Letter-' + opts.ref.replace(/[^A-Za-z0-9-]+/g, '-') + '.pdf';
+      showPreview(pages);
+      $('resInfo').textContent = pagesWithOverflow + (pagesWithOverflow === 1 ? ' page' : ' pages') + ' • ' + BRANDS[state.brand].short + ' letterhead' + (recipients.length > 1 ? ' • ' + recipients.length + ' letters' : '');
+      $('formView').classList.add('hidden');
+      $('resultView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (e) {
+      toast('error', 'Could not create the letter', 'Check your connection and try again.');
+    }
+    setLoading(false);
+    $('genBtn').disabled = false;
+  }
+
+  function download() {
+    if (!state.blob) return;
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(state.blob);
+    a.download = state.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  async function share() {
+    if (!state.blob) return;
+    var file = new File([state.blob], state.name, { type: 'application/pdf' });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'Letter from ' + BRANDS[state.brand].short });
+      } else {
+        download();
+        toast('info', 'Sharing not supported', 'The PDF was downloaded so you can send it yourself.');
+      }
+    } catch (e) {}
+  }
+
+  function init() {
+    TEMPLATES.forEach(function (t) { var o = document.createElement('option'); o.value = t.id; o.textContent = t.label; $('tpl').appendChild(o); });
+    $('dateShow').value = today() + ' (automatic)';
+    document.querySelectorAll('.brand').forEach(function (b) { b.addEventListener('click', function () { applyBrand(b.dataset.brand); }); });
+    $('tpl').addEventListener('change', function () { fillTemplate(this.value); });
+    $('body').addEventListener('input', countWords);
+    $('ref').addEventListener('input', function () { state.refEdited = true; });
+    $('genBtn').addEventListener('click', generate);
+    $('dlBtn').addEventListener('click', download);
+    $('shareBtn').addEventListener('click', share);
+    $('viewBtn').addEventListener('click', function () {
+      if (!state.blob) return;
+      var url = URL.createObjectURL(state.blob);
+      var w = window.open(url, '_blank');
+      if (!w) window.location.href = url;
+    });
+    $('editBtn').addEventListener('click', function () {
+      $('resultView').classList.add('hidden');
+      $('formView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    bindAssets();
+    applyBrand('idt');
+    loadLibs().catch(function () {});
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
