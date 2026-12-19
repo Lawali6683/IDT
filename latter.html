@@ -75,59 +75,63 @@ body[data-brand="idt"] .brand.on{background:#f3fbff;box-shadow:0 0 0 4px rgba(14
 .lh-page{position:absolute;left:0;top:0;width:794px;height:1123px;background:#fff;overflow:hidden;color:#1b2440;font-family:'Lora',Georgia,serif}
 .lh-page *{box-sizing:border-box;margin:0;padding:0}
 .lh-wm{position:absolute;left:0;right:0;top:360px;text-align:center}
-.lh-wm img{width:430px;opacity:.07}
-.lh-body{position:absolute;left:58px;right:58px;overflow:hidden;font-size:13.5px;line-height:1.65}
-.lh-p{margin:0 0 10px;white-space:pre-wrap;word-break:break-word}
-.lh-meta{display:flex;justify-content:space-between;gap:14px;font-size:12.5px;margin-bottom:14px;font-family:'Plus Jakarta Sans',Arial,sans-serif}
-.lh-rc{margin-bottom:14px;line-height:1.5}
-.lh-sub{font-weight:700;text-decoration:underline;margin:0 0 12px;font-size:13.5px;text-transform:uppercase;letter-spacing:.3px}
-.lh-chead{font:600 11px 'Plus Jakarta Sans',Arial,sans-serif;color:#6b7690;border-bottom:1px solid #e3e9f8;padding-bottom:6px;margin-bottom:14px}
-.lh-cont{position:absolute;right:58px;font:italic 11.5px 'Lora',serif;color:#6b7690}
-.lh-pn{position:absolute;left:58px;font:600 10.5px 'Plus Jakarta Sans',Arial,sans-serif;color:#6b7690}
-.lh-close{margin-top:8px;break-inside:avoid}
+.lh-wm img{width:430px;opacity:.08}
+.lh-body{position:absolute;left:58px;right:58px;overflow:hidden;line-height:1.62;display:flex;flex-direction:column}.lh-body>*{flex:0 0 auto}
+.lh-p{margin:0 0 .75em;white-space:pre-wrap;word-break:break-word}
+.lh-meta{display:flex;justify-content:space-between;gap:14px;font-size:.96em;font-weight:600;margin-bottom:1.1em;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+.lh-rc{margin-bottom:1.1em;line-height:1.5}
+.lh-sub{font-weight:700;text-decoration:underline;margin:0 0 .9em;font-size:1em;text-transform:uppercase;letter-spacing:.3px}
+.lh-chead{font:600 12px 'Plus Jakarta Sans',Arial,sans-serif;color:#4a5675;border-bottom:1px solid #e3e9f8;padding-bottom:6px;margin-bottom:14px}
+.lh-cont{position:absolute;right:58px;font:italic 12.5px 'Lora',serif;color:#4a5675}
+.lh-pn{position:absolute;left:58px;font:600 12px 'Plus Jakarta Sans',Arial,sans-serif;color:#4a5675}
+.lh-close{margin-top:auto;padding-top:14px}
 .lh-sg{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:6px}
 .lh-sgl{min-width:200px}
-.lh-sgl img{height:66px;display:block}
-.lh-ln{border-top:1.5px solid #1b2440;width:210px;margin:2px 0 4px}
+.lh-sgl img{height:calc(66px * var(--ik,1));display:block}
+.lh-ln{border-top:1.5px solid #1b2440;width:calc(210px * var(--ik,1));margin:2px 0 4px}
 .lh-sgr{text-align:center}
-.lh-sgr .dt{font:700 11.5px 'Plus Jakarta Sans',Arial,sans-serif;margin-bottom:2px}
-.lh-sgr img{height:112px;display:block;margin:0 auto}
+.lh-sgr .dt{font:700 13px 'Plus Jakarta Sans',Arial,sans-serif;margin-bottom:2px}
+.lh-sgr img{height:calc(112px * var(--ik,1));display:block;margin:0 auto}
 .hd,.ft{position:absolute;left:0;right:0;font-family:'Plus Jakarta Sans',Arial,sans-serif}
 .hd{top:0}.ft{bottom:0}
 .ac-hd{height:168px}
 .ac-hd .lg{position:absolute;left:38px;top:22px;height:100px}
 .ac-hd .vl{position:absolute;left:262px;top:28px;width:2px;height:94px;background:#d4a83a}
-.ac-hd ul{position:absolute;left:282px;top:24px;width:480px;list-style:none;font-size:12.5px;line-height:1.4;color:#0a2a66;font-weight:600}
+.ac-hd ul{position:absolute;left:282px;top:24px;width:480px;list-style:none;font-size:13.5px;line-height:1.4;color:#0a2a66;font-weight:600}
 .ac-hd li{display:flex;gap:9px;align-items:flex-start;margin-bottom:6px}
 .ac-hd li svg,.id-ft svg{flex:0 0 auto}
 .ac-hd .b1{position:absolute;left:0;right:0;top:146px;height:7px;background:#0a2a66}
 .ac-hd .b2{position:absolute;left:0;right:0;top:155px;height:4px;background:#d4a83a}
 .ac-ft{height:94px}
 .ac-ft .gl{position:absolute;left:0;right:0;top:0;height:5px;background:#d4a83a}
-.ac-ft .nv{position:absolute;left:0;right:0;top:9px;bottom:0;background:#0a2a66;display:flex;align-items:center;gap:20px;padding:0 150px 0 36px;color:#fff;font-size:10.8px;line-height:1.35;font-weight:500}
+.ac-ft .nv{position:absolute;left:0;right:0;top:9px;bottom:0;background:#0a2a66;display:flex;align-items:center;gap:20px;padding:0 150px 0 36px;color:#fff;font-size:11.8px;line-height:1.35;font-weight:600}
 .ac-ft .nv div{display:flex;gap:7px;align-items:center;min-width:0}
 .ac-ft .s1{position:absolute;right:104px;top:0;bottom:0;width:18px;background:#d4a83a;transform:skewX(-30deg)}
 .ac-ft .s2{position:absolute;right:76px;top:9px;bottom:0;width:8px;background:#fff;opacity:.9;transform:skewX(-30deg)}
-.qr{position:absolute;right:22px;bottom:12px;width:66px;height:66px;background:#fff;border-radius:8px;padding:4px;border:1px solid #d6dff2}
+.qr{position:absolute;right:30px;bottom:12px;width:70px;height:70px;background:#fff;border-radius:8px;padding:4px;border:1px solid #d6dff2}
 .qr img{width:100%;height:100%;display:block}
 .id-hd{height:176px}
 .id-hd .t1{position:absolute;right:0;top:0;width:0;height:0;border-top:70px solid #0a2a6b;border-left:100px solid transparent}
 .id-hd .t2{position:absolute;right:46px;top:0;width:0;height:0;border-top:54px solid #11b9e8;border-left:74px solid transparent}
-.id-hd .bg{position:absolute;left:38px;top:22px;width:104px;height:104px;border-radius:20px;background:#0a2a6b;display:grid;place-items:center;overflow:hidden}
-.id-hd .bg img{width:104px;display:block}
-.id-hd .vl{position:absolute;left:162px;top:34px;width:3px;height:82px;background:#0ea5d9}
-.id-hd .tt{position:absolute;left:180px;top:26px;width:520px;color:#0a2a6b}
+.id-hd .bg{position:absolute;left:36px;top:20px;width:112px;height:112px;border-radius:22px;background:#0a2a6b;overflow:hidden}
+.id-hd .bg img{position:absolute;width:132px;left:-10px;top:-6px;display:block}
+.id-hd .vl{position:absolute;left:168px;top:34px;width:3px;height:82px;background:#0ea5d9}
+.id-hd .tt{position:absolute;left:186px;top:26px;width:500px;color:#0a2a6b}
 .id-hd .tt b{display:block;font:800 26px/1.14 'Sora','Plus Jakarta Sans',sans-serif}
 .id-hd .tt span{display:block;margin-top:10px;font:700 17px 'Plus Jakarta Sans',sans-serif;color:#0ea5d9}
-.id-hd .sv{position:absolute;left:36px;right:36px;top:136px;text-align:center;font-size:11.8px;font-weight:700;color:#0a2a6b}
+.id-hd .sv{position:absolute;left:36px;right:36px;top:136px;text-align:center;font-size:12.6px;font-weight:700;color:#0a2a6b}
 .id-hd .sv i{color:#0ea5d9;font-style:normal;margin:0 7px}
 .id-hd .rl,.id-ft .rl{position:absolute;left:38px;right:38px;height:3px;background:linear-gradient(90deg,#0ea5d9 0%,#0ea5d9 50%,#0a2a6b 50%,#0a2a6b 100%)}
 .id-hd .rl{top:160px}
 .id-ft{height:104px}
 .id-ft .rl{top:0}
-.id-ft .it{position:absolute;left:38px;right:122px;top:16px;display:flex;gap:16px;font-size:10.4px;line-height:1.4;color:#0a2a6b;font-weight:600}
-.id-ft .it div{display:flex;gap:7px;align-items:flex-start;min-width:0}
+.id-ft .it{position:absolute;left:38px;right:118px;top:18px;display:flex;gap:14px;font-size:11.6px;line-height:1.45;color:#0a2a6b;font-weight:600}
+.id-ft .c1{width:190px}.id-ft .c2{width:236px}.id-ft .c3{width:134px;white-space:nowrap}
+.id-ft .it>div{display:flex;gap:7px;align-items:flex-start;min-width:0}.id-ft .c1{flex:0 0 200px}.id-ft .c2{flex:1 1 auto}.id-ft .c3{flex:0 0 138px;white-space:nowrap}
 .id-ft .ci{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#0ea5d9;display:grid;place-items:center}
+.lh-h{font:700 1.04em 'Plus Jakarta Sans',Arial,sans-serif;color:#0a2a66;margin:.55em 0 .35em}
+.lh-li{display:flex;gap:.6em;margin:0 0 .4em 1.1em}
+.lh-bl{color:#0a2a66;font-weight:700;flex:0 0 auto}
 @media print{.top,.toasts{display:none}}
 </style>
 </head>
@@ -175,6 +179,7 @@ body[data-brand="idt"] .brand.on{background:#f3fbff;box-shadow:0 0 0 4px rgba(14
           <div class="field"><label for="subject">Subject</label><input id="subject" placeholder="Letter subject"></div>
           <div class="field"><label for="ref">Reference number</label><input id="ref"></div>
           <div class="field"><label>Date</label><input id="dateShow" readonly></div>
+          <div class="field"><label for="maxPages">Maximum pages</label><select id="maxPages"><option value="1">1 page</option><option value="2">2 pages</option><option value="3" selected>3 pages</option><option value="4">4 pages</option><option value="5">5 pages</option></select><span class="hint">Your whole letter is fitted inside this limit. The text is made smaller if needed.</span></div>
         </div>
         <div class="field"><label for="body">Letter text</label><textarea id="body" style="min-height:220px" placeholder="Type or paste your letter here..."></textarea><span class="hint" id="count">0 words</span><span class="hint">You can use {name} for the recipient, {org} for the organisation and {signer} for the signatory.</span></div>
       </div>
@@ -206,6 +211,7 @@ body[data-brand="idt"] .brand.on{background:#f3fbff;box-shadow:0 0 0 4px rgba(14
         <button type="button" class="btn out" id="shareBtn"><i class="fa-solid fa-share-nodes"></i> Share</button>
       </div>
       <button type="button" class="btn out" id="editBtn" style="margin-top:10px;width:100%"><i class="fa-solid fa-pen"></i> Edit letter</button>
+      <button type="button" class="btn gold" id="newBtn" style="margin-top:10px;width:100%"><i class="fa-solid fa-file-circle-plus"></i> Create a new letter</button>
     </section>
     <div id="pagesBox"></div>
   </div>
@@ -429,28 +435,52 @@ body[data-brand="idt"] .brand.on{background:#f3fbff;box-shadow:0 0 0 4px rgba(14
       var it = function (n, t) { return '<div>' + icon(n, '#fff', 15) + '<span>' + esc(t) + '</span></div>'; };
       return '<div class="ft ac-ft"><i class="gl"></i><div class="nv">' + it('globe', B.web) + it('mail', B.email) + it('pin', B.address) + '</div><i class="s1"></i><i class="s2"></i>' + box + '</div>';
     }
-    var c = function (n, lines) { return '<div><span class="ci">' + icon(n, '#fff', 12) + '</span><span>' + lines.map(esc).join('<br>') + '</span></div>'; };
-    return '<div class="ft id-ft"><i class="rl"></i><div class="it">' + c('globe', [B.web, B.email]) + c('pin', [B.address]) + c('phone', B.phones) + '</div>' + box + '</div>';
+    var c = function (n, lines, cls) { return '<div class="' + cls + '"><span class="ci">' + icon(n, '#fff', 12) + '</span><span>' + lines.map(esc).join('<br>') + '</span></div>'; };
+    return '<div class="ft id-ft"><i class="rl"></i><div class="it">' + c('globe', [B.web, B.email], 'c1') + c('pin', [B.address], 'c2') + c('phone', B.phones, 'c3') + '</div>' + box + '</div>';
+  }
+
+  function parseBlocks(body) {
+    var paras = body.split(/\n\s*\n/).map(function (t) { return t.replace(/^\s+|\s+$/g, ''); }).filter(Boolean);
+    var out = [];
+    var listMode = false;
+    paras.forEach(function (p, i) {
+      var single = p.indexOf('\n') === -1;
+      var marker = /^([-*\u2022]|\d+[.)])\s+/;
+      var heading = single && p.length <= 60 && !/[.,;:!?]$/.test(p) && i < paras.length - 1 && !marker.test(p);
+      if (single && marker.test(p)) { out.push({ t: 'li', x: p.replace(marker, '') }); return; }
+      if (heading) { listMode = false; out.push({ t: 'h', x: p }); return; }
+      if (listMode && single && p.length <= 100) { out.push({ t: 'li', x: p }); return; }
+      listMode = /:$/.test(p) && single;
+      out.push({ t: 'p', x: p });
+    });
+    return out;
   }
 
   function build(opts) {
     var B = BRANDS[state.brand];
     var stage = $('stage');
     stage.innerHTML = '';
-    var pages = [];
     var qr = qrUrl(B.site);
     var multi = opts.recipients.length > 1;
+    var BASE = 13.5;
+    var GROW = [];
+    for (var z = 13.5; z <= 19.01; z += 0.5) GROW.push(z);
+    var SHRINK = [];
+    for (var y = 9.5; y <= 13.01; y += 0.5) SHRINK.push(y);
+    var N = opts.maxPages || 1;
 
-    opts.recipients.forEach(function (rc, idx) {
+    function letter(rc, idx, fs) {
+      var pages = [];
       var ref = multi ? opts.ref + '-' + String(idx + 1).padStart(2, '0') : opts.ref;
       var name = rc || 'Sir/Madam';
-      var start = pages.length;
+      var ik = Math.min(1.25, fs / 13.5);
+      var lh = fs >= 13.5 ? 1.62 : (fs >= 11.5 ? 1.52 : 1.42);
       var cur = null;
 
       var newPage = function (first) {
         var el = document.createElement('div');
         el.className = 'lh-page';
-        el.innerHTML = headerHtml(B) + '<div class="lh-wm"><img src="' + B.logo + '" crossorigin="anonymous"></div><div class="lh-body" style="top:' + B.top + 'px;bottom:' + B.bottom + 'px"></div>' + footerHtml(B, qr) + '<div class="lh-pn" style="bottom:' + (B.foot + 6) + 'px"></div>';
+        el.innerHTML = headerHtml(B) + '<div class="lh-wm"><img src="' + B.logo + '" crossorigin="anonymous"></div><div class="lh-body" style="top:' + B.top + 'px;bottom:' + B.bottom + 'px;font-size:' + fs + 'px;line-height:' + lh + ';--ik:' + ik + '"></div>' + footerHtml(B, qr) + '<div class="lh-pn" style="bottom:' + (B.foot + 6) + 'px"></div>';
         stage.appendChild(el);
         var p = { el: el, body: el.querySelector('.lh-body') };
         pages.push(p);
@@ -508,16 +538,68 @@ body[data-brand="idt"] .brand.on{background:#f3fbff;box-shadow:0 0 0 4px rgba(14
       put('Dear ' + esc(name) + ',', 'lh-p');
 
       var body = opts.body.replace(/\{name\}/g, name).replace(/\{org\}/g, B.name).replace(/\{about\}/g, B.about).replace(/\{signer\}/g, opts.signer);
-      body.split(/\n\s*\n/).forEach(function (para) { para = para.replace(/^\s+|\s+$/g, ''); if (para) text(para); });
+      parseBlocks(body).forEach(function (b) {
+        if (b.t === 'h') put(esc(b.x), 'lh-h');
+        else if (b.t === 'li') put('<span class="lh-bl">&bull;</span><span>' + esc(b.x) + '</span>', 'lh-li');
+        else text(b.x);
+      });
 
       var sg = state.sign.on ? '<img src="' + esc(assetUrl('sign')) + '" crossorigin="anonymous" onerror="this.remove()">' : '<div style="height:50px"></div>';
       var st = state.stamp.on ? '<img src="' + esc(assetUrl('stamp')) + '" crossorigin="anonymous" onerror="this.remove()">' : '';
-      put('<div style="margin-bottom:6px">' + (rc ? 'Yours sincerely,' : 'Yours faithfully,') + '</div><div class="lh-sg"><div class="lh-sgl">' + sg + '<div class="lh-ln"></div><b>' + esc(opts.signer) + '</b><div style="font-size:12px">' + esc(opts.signerTitle) + '</div></div><div class="lh-sgr"><div class="dt">Date: ' + esc(opts.date) + '</div>' + st + '</div></div>', 'lh-close');
+      var closeHtml = '<div style="margin-bottom:6px">' + (rc ? 'Yours sincerely,' : 'Yours faithfully,') + '</div><div class="lh-sg"><div class="lh-sgl">' + sg + '<div class="lh-ln"></div><b>' + esc(opts.signer) + '</b><div style="font-size:.88em">' + esc(opts.signerTitle) + '</div></div><div class="lh-sgr"><div class="dt">Date: ' + esc(opts.date) + '</div>' + st + '</div></div>';
+      var cl = document.createElement('div');
+      cl.className = 'lh-close';
+      cl.innerHTML = closeHtml;
+      cur.body.appendChild(cl);
+      if (over() && cur.body.children.length > 1) {
+        cur.body.removeChild(cl);
+        var lastEl = cur.body.lastElementChild;
+        var carry = (cur.body.children.length > 2 && lastEl && lastEl.className === 'lh-p') ? lastEl : null;
+        if (carry) cur.body.removeChild(carry);
+        turn();
+        if (carry) cur.body.appendChild(carry);
+        cur.body.appendChild(cl);
+      }
 
-      var n = pages.length - start;
-      for (var i = 0; i < n; i++) pages[start + i].el.querySelector('.lh-pn').textContent = (multi ? name + ' \u00B7 ' : '') + 'Page ' + (i + 1) + ' of ' + n;
+      var n = pages.length;
+      pages.forEach(function (p, i) { p.el.querySelector('.lh-pn').textContent = (multi ? name + ' \u00B7 ' : '') + 'Page ' + (i + 1) + ' of ' + n; });
+      return pages;
+    }
+
+    function drop(list) { list.forEach(function (p) { p.el.remove(); }); }
+
+    var all = [];
+    opts.recipients.forEach(function (rc, idx) {
+      var best = letter(rc, idx, BASE);
+      var used = BASE;
+      if (best.length > N) {
+        drop(best);
+        var smallest = letter(rc, idx, SHRINK[0]);
+        if (smallest.length > N) {
+          var err = new Error('too long');
+          err.needed = smallest.length;
+          throw err;
+        }
+        best = smallest;
+        used = SHRINK[0];
+        var lo = 0, hi = SHRINK.length - 1;
+        while (lo < hi) {
+          var mid = (lo + hi + 1) >> 1;
+          var t = letter(rc, idx, SHRINK[mid]);
+          if (t.length <= N) { drop(best); best = t; used = SHRINK[mid]; lo = mid; } else { drop(t); hi = mid - 1; }
+        }
+      } else if (best.length === 1) {
+        var glo = 0, ghi = GROW.length - 1;
+        while (glo < ghi) {
+          var gm = (glo + ghi + 1) >> 1;
+          var gt = letter(rc, idx, GROW[gm]);
+          if (gt.length === 1) { drop(best); best = gt; used = GROW[gm]; glo = gm; } else { drop(gt); ghi = gm - 1; }
+        }
+      }
+      opts.used.push(used);
+      all = all.concat(best);
     });
-    return pages;
+    return all;
   }
 
   function waitImages(el) {
@@ -558,9 +640,9 @@ body[data-brand="idt"] .brand.on{background:#f3fbff;box-shadow:0 0 0 4px rgba(14
     for (var i = 0; i < pages.length; i++) {
       setLoading(true, null, 'Creating PDF: page ' + (i + 1) + ' of ' + pages.length);
       await waitImages(pages[i].el);
-      var canvas = await window.html2canvas(pages[i].el, { scale: 2, useCORS: true, backgroundColor: '#ffffff', width: 794, height: 1123 });
+      var canvas = await window.html2canvas(pages[i].el, { scale: pages.length > 4 ? 2 : 3, useCORS: true, backgroundColor: '#ffffff', width: 794, height: 1123 });
       if (i > 0) pdf.addPage('a4', 'p');
-      pdf.addImage(canvas.toDataURL('image/jpeg', 0.93), 'JPEG', 0, 0, 210, 297);
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297);
     }
     return pdf.output('blob');
   }
@@ -573,7 +655,7 @@ body[data-brand="idt"] .brand.on{background:#f3fbff;box-shadow:0 0 0 4px rgba(14
     var opts = {
       recipients: recipients, rTitle: $('rTitle').value.trim(), rAddr: $('rAddr').value.trim(),
       subject: $('subject').value.trim(), body: body, ref: $('ref').value.trim() || makeRef(BRANDS[state.brand]),
-      date: today(), signer: $('signer').value.trim() || BRANDS[state.brand].signer, signerTitle: $('signerTitle').value.trim() || BRANDS[state.brand].title
+      maxPages: parseInt($('maxPages').value, 10) || 3, used: [], date: today(), signer: $('signer').value.trim() || BRANDS[state.brand].signer, signerTitle: $('signerTitle').value.trim() || BRANDS[state.brand].title
     };
 
     $('genBtn').disabled = true;
@@ -592,11 +674,13 @@ body[data-brand="idt"] .brand.on{background:#f3fbff;box-shadow:0 0 0 4px rgba(14
       state.name = 'IDT-Letter-' + opts.ref.replace(/[^A-Za-z0-9-]+/g, '-') + '.pdf';
       showPreview(pages);
       $('resInfo').textContent = pagesWithOverflow + (pagesWithOverflow === 1 ? ' page' : ' pages') + ' • ' + BRANDS[state.brand].short + ' letterhead' + (recipients.length > 1 ? ' • ' + recipients.length + ' letters' : '');
+      if (Math.min.apply(null, opts.used) < 13.5) $('resInfo').textContent += ' \u2022 text size reduced to fit ' + opts.maxPages + (opts.maxPages === 1 ? ' page' : ' pages');
       $('formView').classList.add('hidden');
       $('resultView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (e) {
-      toast('error', 'Could not create the letter', 'Check your connection and try again.');
+      if (e && e.needed) toast('error', 'Text is too long', 'This text needs at least ' + e.needed + ' pages even at the smallest readable size. Choose ' + e.needed + ' or more pages, or shorten the text.');
+      else toast('error', 'Could not create the letter', 'Check your connection and try again.');
     }
     setLoading(false);
     $('genBtn').disabled = false;
@@ -646,6 +730,25 @@ body[data-brand="idt"] .brand.on{background:#f3fbff;box-shadow:0 0 0 4px rgba(14
       $('formView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+    $('newBtn').addEventListener('click', function () {
+      var B = BRANDS[state.brand];
+      ['rcpt', 'rTitle', 'rAddr', 'subject', 'body'].forEach(function (id) { $(id).value = ''; });
+      $('tpl').value = 'blank';
+      $('signer').value = B.signer;
+      $('signerTitle').value = B.title;
+      state.refEdited = false;
+      $('ref').value = makeRef(B);
+      $('dateShow').value = today() + ' (automatic)';
+      state.blob = null;
+      state.pages = [];
+      $('stage').innerHTML = '';
+      $('pagesBox').innerHTML = '';
+      countWords();
+      $('resultView').classList.add('hidden');
+      $('formView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toast('success', 'New letter', 'The form is empty and ready.');
+    });
     bindAssets();
     applyBrand('idt');
     loadLibs().catch(function () {});
@@ -656,4 +759,3 @@ body[data-brand="idt"] .brand.on{background:#f3fbff;box-shadow:0 0 0 4px rgba(14
 </script>
 </body>
 </html>
-
